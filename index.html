@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Phishing Website Detector</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:400px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#333;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:15px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:#667eea;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#5563d6;
+}
+
+.result{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 Phishing Detector</h1>
+
+<form action="/predict" method="POST">
+
+<input type="text" name="url"
+placeholder="Enter website URL"
+required>
+
+<button type="submit">
+Check Website
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result" style="color:{{color}}">
+{{prediction}}
+</div>
+
+<p>Confidence: {{confidence}}%</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

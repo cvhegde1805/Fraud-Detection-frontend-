@@ -1,0 +1,156 @@
+[
+  {
+    "id": "ad5d261cd1ced2bf",
+    "source_file": "ctest.csv",
+    "uploaded_by": "admin@super",
+    "uploaded_at": "2026-04-05 17:23:29",
+    "rows_imported": 1,
+    "fraud_detected": 0,
+    "fraud_rate": 0.0,
+    "columns_detected": [
+      "amount",
+      "isFraud",
+      "customer_id",
+      "customer_name",
+      "bank",
+      "type",
+      "hour"
+    ],
+    "sample_rows": [
+      {
+        "tx_id": "IMP00000",
+        "customer_id": "CTEST01",
+        "customer_name": "Search Test",
+        "bank": "SBI",
+        "amount": 5000.0,
+        "category": "PAYMENT",
+        "hour": 10,
+        "day_of_week": 0,
+        "timestamp": "2026-04-05 17:23:29",
+        "location": "Unknown",
+        "is_fraud": 0,
+        "status": "imported",
+        "fraud_score": 0.0
+      }
+    ],
+    "model_used": "GradientBoostingClassifier",
+    "status": "analysed"
+  },
+  {
+    "id": "ce0faa9cc1af46b9",
+    "source_file": "test_new_custs.csv",
+    "uploaded_by": "admin@super",
+    "uploaded_at": "2026-04-05 05:09:54",
+    "rows_imported": 2,
+    "fraud_detected": 1,
+    "fraud_rate": 50.0,
+    "columns_detected": [
+      "amount",
+      "type",
+      "hour",
+      "isFraud",
+      "customer_id",
+      "customer_name",
+      "bank"
+    ],
+    "sample_rows": [
+      {
+        "tx_id": "IMP00000",
+        "customer_id": "NEW001",
+        "customer_name": "Neha Joshi",
+        "bank": "ICICI Bank",
+        "amount": 8500.0,
+        "category": "PAYMENT",
+        "hour": 10,
+        "day_of_week": 0,
+        "timestamp": "2026-04-05 05:09:54",
+        "location": "Unknown",
+        "is_fraud": 0,
+        "status": "imported",
+        "fraud_score": 0.0
+      },
+      {
+        "tx_id": "IMP00001",
+        "customer_id": "NEW002",
+        "customer_name": "Vikram Nair",
+        "bank": "HDFC Bank",
+        "amount": 750000.0,
+        "category": "TRANSFER",
+        "hour": 1,
+        "day_of_week": 0,
+        "timestamp": "2026-04-05 05:09:54",
+        "location": "Unknown",
+        "is_fraud": 1,
+        "status": "imported",
+        "fraud_score": 0.0
+      }
+    ],
+    "model_used": "GradientBoostingClassifier",
+    "status": "analysed"
+  },
+  {
+    "id": "24cae39ebbf9913b",
+    "source_file": "test.csv",
+    "uploaded_by": "admin@super",
+    "uploaded_at": "2026-04-04 20:38:18",
+    "rows_imported": 3,
+    "fraud_detected": 1,
+    "fraud_rate": 33.33,
+    "columns_detected": [
+      "amount",
+      "type",
+      "hour",
+      "isFraud",
+      "customer_id"
+    ],
+    "sample_rows": [
+      {
+        "tx_id": "IMP00000",
+        "customer_id": "C001",
+        "customer_name": "Imported Customer 0",
+        "bank": "Imported",
+        "amount": 8500.0,
+        "category": "PAYMENT",
+        "hour": 10,
+        "day_of_week": 0,
+        "timestamp": "2026-04-04 20:38:18",
+        "location": "Unknown",
+        "is_fraud": 0,
+        "status": "imported",
+        "fraud_score": 0.0
+      },
+      {
+        "tx_id": "IMP00001",
+        "customer_id": "C002",
+        "customer_name": "Imported Customer 1",
+        "bank": "Imported",
+        "amount": 750000.0,
+        "category": "TRANSFER",
+        "hour": 1,
+        "day_of_week": 0,
+        "timestamp": "2026-04-04 20:38:18",
+        "location": "Unknown",
+        "is_fraud": 1,
+        "status": "imported",
+        "fraud_score": 0.0
+      },
+      {
+        "tx_id": "IMP00002",
+        "customer_id": "C003",
+        "customer_name": "Imported Customer 2",
+        "bank": "Imported",
+        "amount": 1200.0,
+        "category": "CASH_OUT",
+        "hour": 18,
+        "day_of_week": 0,
+        "timestamp": "2026-04-04 20:38:18",
+        "location": "Unknown",
+        "is_fraud": 0,
+        "status": "imported",
+        "fraud_score": 0.0
+      }
+    ],
+    "model_used": "GradientBoostingClassifier",
+    "status": "analysed"
+  }
+]

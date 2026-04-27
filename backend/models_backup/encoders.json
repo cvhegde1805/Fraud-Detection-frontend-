@@ -1,0 +1,29 @@
+{
+  "location": {
+    "Houston": 0,
+    "Philadelphia": 1,
+    "Chicago": 2,
+    "New York": 3,
+    "Phoenix": 4,
+    "Los Angeles": 5,
+    "San Francisco": 6,
+    "San Antonio": 7,
+    "Remote": 8,
+    "Moscow": 9,
+    "Overseas": 10,
+    "Unknown": 11,
+    "Lagos": 12
+  },
+  "category": {
+    "groceries": 0,
+    "dining": 1,
+    "entertainment": 2,
+    "travel": 3,
+    "utilities": 4,
+    "healthcare": 5,
+    "shopping": 6,
+    "gas": 7,
+    "transfer": 8,
+    "atm": 9
+  }
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>FraudShield India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+<!-- ══ AUTH ══════════════════════════════════════════════════════════ -->
+<div id="auth-wrap">
+  <div class="auth-bg"><div class="hex-grid"></div></div>
+
+  <!-- Brand -->
+  <div class="auth-brand">
+    <div class="brand-hex">
+      <svg viewBox="0 0 48 48" fill="none"><polygon points="24,4 44,14 44,34 24,44 4,34 4,14" fill="none" stroke="var(--accent)" stroke-width="2"/><polygon points="24,10 38,18 38,30 24,38 10,30 10,18" fill="var(--accent)" opacity="0.12"/><path d="M18 24l4 4 8-8" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div><h1 class="brand-name">FraudShield <span class="brand-in">India</span></h1><p class="brand-tagline">AI-Powered Banking Fraud Detection</p></div>
+  </div>
+
+  <!-- Login -->
+  <div id="card-login" class="auth-card glass active-card">
+    <h2 class="auth-h2">Welcome Back</h2>
+    <div class="role-tabs">
+      <button class="rtab active" onclick="setRole('user')">👤 Customer</button>
+      <button class="rtab" onclick="setRole('admin')">🏦 Bank Official</button>
+    </div>
+    <div class="form-group"><label>Username</label><input id="lu" class="gi" type="text" placeholder="Enter username" autocomplete="off"/></div>
+    <div class="form-group"><label>Password</label><div class="pw-wrap"><input id="lp" class="gi" type="password" placeholder="••••••••"/><button class="pw-eye" onclick="togglePw('lp',this)">👁</button></div></div>
+    <div id="lerr" class="err-box hidden"></div>
+    <button class="btn-p glass-btn w100" onclick="doLogin()">Sign In →</button>
+    <div class="auth-foot">
+      <a href="#" onclick="showCard('card-forgot')">Forgot password?</a>
+      <span class="sep">·</span>
+      <a href="#" onclick="showCard('card-reg')">New customer?</a>
+      <span class="sep">·</span>
+      <a href="#" onclick="showCard('card-areg')">Bank official?</a>
+    </div>
+  </div>
+
+  <!-- Email OTP (Bank Officials) -->
+  <div id="card-otp" class="auth-card glass">
+    <div style="font-size:2rem;text-align:center">🔐</div>
+    <h2 class="auth-h2">Email OTP Verification</h2>
+    <p class="auth-p" id="otp-desc">Enter the 6-digit OTP sent to your registered email.</p>
+    <div class="otp-dev glass"><span class="otp-dev-lbl">DEV — OTP:</span><span class="otp-dev-val mono" id="otp-val">——</span></div>
+    <div class="form-group"><label>6-Digit OTP</label><input id="otp-inp" class="gi otp-gi" type="text" placeholder="• • • • • •" maxlength="6" inputmode="numeric"/></div>
+    <div class="otp-timer">Expires in <span id="otp-cd" class="mono">5:00</span></div>
+    <div id="otp-err" class="err-box hidden"></div>
+    <button class="btn-p glass-btn w100" onclick="doVerifyOTP()">Verify OTP</button>
+    <div class="auth-foot"><a href="#" onclick="doResendOTP()">Resend OTP</a><span class="sep">·</span><a href="#" onclick="showCard('card-login')">← Back</a></div>
+  </div>
+
+  <!-- TOTP (Superadmin only) -->
+  <div id="card-totp" class="auth-card glass">
+    <div style="font-size:2rem;text-align:center">🔑</div>
+    <h2 class="auth-h2">Authenticator Verification</h2>
+    <p class="auth-p">Enter the 6-digit code from your <strong>Google Authenticator</strong> app.</p>
+    <div class="otp-dev glass" id="totp-dev-box" style="display:none"><span class="otp-dev-lbl">DEV — Current code:</span><span class="otp-dev-val mono" id="totp-dev-val">——</span></div>
+    <div class="form-group"><label>6-Digit Authenticator Code</label><input id="totp-inp" class="gi otp-gi" type="text" placeholder="• • • • • •" maxlength="6" inputmode="numeric"/></div>
+    <div id="totp-err" class="err-box hidden"></div>
+    <button class="btn-p glass-btn w100" onclick="doVerifyTOTP()">Verify →</button>
+    <div class="auth-foot">
+      <span style="font-size:.72rem;color:var(--dim)">Need setup? Log in and visit Control Panel → TOTP Setup</span>
+    </div>
+  </div>
+
+  <!-- Customer Register -->
+  <div id="card-reg" class="auth-card glass">
+    <h2 class="auth-h2">Create Customer Account</h2>
+    <p class="auth-p">Register to monitor your transactions. Bank details help us fetch your transaction history.</p>
+    <div class="g2">
+      <div class="form-group"><label>Full Name</label><input id="rn" class="gi" type="text" placeholder="Arjun Sharma"/></div>
+      <div class="form-group"><label>Username</label><input id="ru" class="gi" type="text" placeholder="arjun_sharma"/></div>
+      <div class="form-group"><label>Email</label><input id="re" class="gi" type="email" placeholder="arjun@gmail.com"/></div>
+      <div class="form-group"><label>Mobile</label><input id="rph" class="gi" type="tel" placeholder="9XXXXXXXXX"/></div>
+      <div class="form-group"><label>Bank Name</label>
+        <select id="rbank" class="gs"><option value="">-- Select your bank (optional) --</option></select>
+      </div>
+      <div class="form-group"><label>Account Number</label><input id="racc" class="gi" type="text" placeholder="Account number (optional)"/></div>
+      <div class="form-group"><label>Password</label><div class="pw-wrap"><input id="rpw" class="gi" type="password" placeholder="Min 6 chars"/><button class="pw-eye" onclick="togglePw('rpw',this)">👁</button></div></div>
+      <div class="form-group"><label>Confirm Password</label><div class="pw-wrap"><input id="rpw2" class="gi" type="password" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('rpw2',this)">👁</button></div></div>
+    </div>
+    <div id="rerr" class="err-box hidden"></div><div id="rok" class="ok-box hidden"></div>
+    <button class="btn-p glass-btn w100" onclick="doRegister()">Create Account</button>
+    <div class="auth-foot"><a href="#" onclick="showCard('card-login')">← Back to login</a></div>
+  </div>
+
+  <!-- Admin Register -->
+  <div id="card-areg" class="auth-card glass">
+    <h2 class="auth-h2">Bank Official Application</h2>
+    <p class="auth-p">Submit your details. You'll receive an email notification once reviewed by the Super Administrator.</p>
+    <div class="g2">
+      <div class="form-group"><label>Full Name</label><input id="an" class="gi" type="text" placeholder="Priya Patel"/></div>
+      <div class="form-group"><label>Employee ID</label><input id="aeid" class="gi" type="text" placeholder="EMP-12345"/></div>
+      <div class="form-group"><label>Official Email</label><input id="ae" class="gi" type="email" placeholder="priya@hdfcbank.com"/></div>
+      <div class="form-group"><label>Bank</label><select id="ab" class="gs"><option value="">-- Select Bank --</option></select></div>
+      <div class="form-group"><label>Designation</label><input id="ades" class="gi" type="text" placeholder="Risk Manager"/></div>
+      <div class="form-group"><label>Username</label><input id="au" class="gi" type="text" placeholder="hdfc_risk01"/></div>
+      <div class="form-group"><label>Password</label><div class="pw-wrap"><input id="apw" class="gi" type="password" placeholder="Min 8 chars"/><button class="pw-eye" onclick="togglePw('apw',this)">👁</button></div></div>
+      <div class="form-group"><label>Confirm Password</label><div class="pw-wrap"><input id="apw2" class="gi" type="password" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('apw2',this)">👁</button></div></div>
+    </div>
+    <div id="aerr" class="err-box hidden"></div><div id="aok" class="ok-box hidden"></div>
+    <button class="btn-p glass-btn w100" onclick="doAdminReg()">Submit Application</button>
+    <div class="auth-foot"><a href="#" onclick="showCard('card-login')">← Back to login</a></div>
+  </div>
+
+  <!-- Forgot Password — 3-step flow -->
+  <div id="card-forgot" class="auth-card glass">
+    <div style="font-size:1.8rem;text-align:center">🔑</div>
+    <h2 class="auth-h2">Reset Password</h2>
+
+    <!-- Step 1: Enter email -->
+    <div id="fp-step1">
+      <p class="auth-p">Enter your registered email address. A 6-digit OTP will be sent.</p>
+      <div class="form-group"><label>Registered Email</label><input id="fp-email" class="gi" type="email" placeholder="your@email.com"/></div>
+      <div id="fp-err1" class="err-box hidden"></div>
+      <button class="btn-p glass-btn w100" onclick="doForgotStep1()">Send Reset OTP →</button>
+    </div>
+
+    <!-- Step 2: Enter OTP -->
+    <div id="fp-step2" style="display:none">
+      <p class="auth-p" id="fp-desc2">Enter the 6-digit OTP sent to your email.</p>
+      <div class="otp-dev glass" id="fp-dev-box"><span class="otp-dev-lbl">DEV — OTP:</span><span class="otp-dev-val mono" id="fp-otp-val">——</span></div>
+      <div class="form-group"><label>6-Digit OTP</label><input id="fp-otp" class="gi otp-gi" type="text" placeholder="• • • • • •" maxlength="6" inputmode="numeric"/></div>
+      <div class="otp-timer">Expires in <span id="fp-cd" class="mono">10:00</span></div>
+      <div id="fp-err2" class="err-box hidden"></div>
+      <button class="btn-p glass-btn w100" onclick="doForgotStep2()">Verify OTP →</button>
+    </div>
+
+    <!-- Step 3: New password -->
+    <div id="fp-step3" style="display:none">
+      <p class="auth-p">OTP verified! Set your new password.</p>
+      <div class="form-group"><label>New Password</label><div class="pw-wrap"><input id="fp-pw1" class="gi" type="password" placeholder="Min 6 characters"/><button class="pw-eye" onclick="togglePw('fp-pw1',this)">👁</button></div></div>
+      <div class="form-group"><label>Confirm Password</label><div class="pw-wrap"><input id="fp-pw2" class="gi" type="password" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('fp-pw2',this)">👁</button></div></div>
+      <div id="fp-err3" class="err-box hidden"></div>
+      <button class="btn-p glass-btn w100" onclick="doForgotStep3()">Reset Password ✓</button>
+    </div>
+
+    <div class="auth-foot"><a href="#" onclick="showCard('card-login')">← Back to login</a></div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ═══════════════════════════════════════════════════════ -->
+<div id="main-app" class="hidden">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-hex"><svg viewBox="0 0 48 48" fill="none"><polygon points="24,4 44,14 44,34 24,44 4,34 4,14" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M18 24l4 4 8-8" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="sb-name">FraudShield</span>
+    </div>
+    <nav id="sb-nav">
+      <button class="ni active" data-view="dashboard" onclick="gv('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Dashboard</span></button>
+      <button class="ni" data-view="transactions" onclick="gv('transactions')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Transactions</span></button>
+      <button class="ni" data-view="customers" onclick="gv('customers')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg><span>Customers</span></button>
+      <button class="ni r-admin r-superadmin" data-view="dataset" onclick="gv('dataset')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Dataset Import</span><span class="npip">CSV</span></button>
+      <button class="ni r-admin r-superadmin" data-view="datalab" onclick="gv('datalab')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4m0 0h18"/></svg><span>Data Lab</span></button>
+      <button class="ni r-admin r-superadmin" data-view="datastudio" onclick="gv('datastudio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Train Model</span></button>
+      <button class="ni r-admin r-superadmin" data-view="predict" onclick="gv('predict')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M20.188 10.934a8 8 0 1 0-8.188 10.063"/></svg><span>ML Predictor</span></button>
+      <button class="ni r-admin r-superadmin" data-view="analytics" onclick="gv('analytics')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Analytics</span></button>
+      <button class="ni r-superadmin sa-nav" data-view="control" onclick="gv('control')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Control Panel</span><span class="npip sa">SA</span></button>
+    </nav>
+    <div class="sb-foot">
+      <div class="user-chip">
+        <div class="uava" id="uava">A</div>
+        <div class="umeta"><span id="uname-sb">Admin</span><span id="urole" class="rbadge">admin</span></div>
+        <div class="notif-btn" onclick="gv('notifications')" id="notif-btn" title="Notifications">🔔<span class="notif-dot hidden" id="notif-dot"></span></div>
+      </div>
+      <button class="btn-logout glass-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="mc">
+    <header class="topbar">
+      <div class="tl"><h2 id="ptitle">Dashboard</h2><div class="live-pip"><span class="pdot"></span>Live</div></div>
+      <div class="tr"><div class="bsel glass"><label>Bank</label><select id="bsf" class="gs" onchange="onBankChange()"><option value="">All Banks</option></select></div></div>
+    </header>
+
+    <!-- Dashboard -->
+    <div id="view-dashboard" class="view active">
+      <div class="krow" id="krow"></div>
+      <div class="cduo">
+        <div class="cbox glass"><div class="cbhd"><span class="cttl">Category Breakdown</span><span class="csub">Fraud vs Normal</span></div><div class="cwrap"><canvas id="catC"></canvas></div></div>
+        <div class="cbox glass"><div class="cbhd"><span class="cttl">Hourly Activity</span><span class="csub">Volume by hour</span></div><div class="cwrap"><canvas id="hrC"></canvas></div></div>
+      </div>
+      <div class="btiles r-admin r-superadmin" id="btiles"></div>
+    </div>
+
+    <!-- Transactions -->
+    <div id="view-transactions" class="view">
+      <div class="toolbar glass">
+        <input id="txs" class="gi flex1" type="text" placeholder="🔍  Search…" oninput="filterTx()"/>
+        <label class="togw"><input type="checkbox" id="ftog" onchange="loadTx()"/><span>Fraud Only</span></label>
+        <select id="cfil" class="gs" onchange="loadTx()"><option value="">All Customers</option></select>
+      </div>
+      <div class="tshell glass"><table class="dt"><thead><tr id="txh"></tr></thead><tbody id="txb"></tbody></table></div>
+    </div>
+
+    <!-- Customers with search -->
+    <div id="view-customers" class="view">
+      <div class="cust-toolbar glass">
+        <div class="cust-search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="cust-search" class="gi cust-search-inp" type="text" placeholder="Search by name, ID, bank or account number…" oninput="onCustSearch()"/>
+        </div>
+        <button class="btn-s glass-btn" onclick="loadCusts()">↻ Refresh</button>
+      </div>
+      <div class="cgrid" id="cgrid"></div>
+      <div id="cdet" class="cdet glass hidden"></div>
+    </div>
+
+    <!-- Dataset Import -->
+    <div id="view-dataset" class="view r-admin r-superadmin">
+      <div class="ds-layout">
+        <div class="ds-main">
+          <div class="glass ds-card">
+            <h3 class="bttl">📂 Upload & Analyse Dataset</h3>
+            <p class="bsub">Upload any CSV/XLSX/ZIP. Columns are auto-detected (any structure). Results are stored permanently in Data Lab.</p>
+            <div class="dropzone big-dz" id="csv-dz" onclick="document.getElementById('csv-file').click()" ondragover="event.preventDefault()" ondrop="handleCsvDrop(event)">
+              <div class="dzi">📊</div><div class="dzt">Click or drag your dataset here</div>
+              <div class="dzs">CSV · TSV · XLSX · ZIP — any column structure accepted</div>
+              <input type="file" id="csv-file" accept=".csv,.tsv,.xlsx,.xls,.zip" style="display:none" onchange="onCsvSelect(event)"/>
+            </div>
+            <div id="csv-badge" class="file-badge hidden"></div>
+            <div class="ds-mapping hidden" id="ds-mapping">
+              <div class="map-ttl">📋 Auto-detected column mapping</div>
+              <div id="col-map-grid" class="colmap-grid"></div>
+              <div class="sample-lbl">Sample rows</div>
+              <div class="sample-scroll" id="sample-scroll"></div>
+            </div>
+            <div id="ds-err" class="err-box hidden"></div>
+            <div id="ds-ok" class="ok-box hidden"></div>
+            <div class="ds-btns">
+              <button class="btn-s glass-btn" onclick="previewCsv()">🔍 Preview Columns</button>
+              <button class="btn-p glass-btn" id="csv-import-btn" onclick="importCsv()" disabled>⚡ Import & Analyse → DataLab</button>
+            </div>
+          </div>
+          <div id="import-result-card" class="glass ds-card hidden"><h3 class="bttl">✅ Import Complete</h3><div id="import-result"></div></div>
+        </div>
+        <div class="ds-side">
+          <div class="glass ds-card"><h3 class="bttl">📊 Database Stats</h3><div id="db-stats"><div class="loading">Loading…</div></div></div>
+          <div class="glass ds-card">
+            <h3 class="bttl">🏦 Manage Banks</h3>
+            <div class="bank-search-row"><input id="bank-q" class="gi" type="text" placeholder="Search bank name…"/><button class="btn-s glass-btn" onclick="searchBanks()">🔍</button></div>
+            <div id="bank-results" class="bank-results hidden"></div>
+            <div class="bank-manual-row"><input id="bank-manual" class="gi" type="text" placeholder="Or type bank name…"/><button class="btn-p glass-btn" onclick="addBankManual()">Add</button></div>
+            <div id="bank-list-manage"><div class="loading">Loading…</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Lab -->
+    <div id="view-datalab" class="view r-admin r-superadmin">
+      <div class="datalab-hd">
+        <div><h3 class="bttl no-mb">🧪 Data Lab</h3><p class="bsub no-mb" style="margin-top:3px">All imported datasets — persists across sessions and logins.</p></div>
+        <button class="btn-s glass-btn" onclick="loadDataLab()">↻ Refresh</button>
+      </div>
+      <div id="datalab-list"><div class="loading">Loading…</div></div>
+    </div>
+
+    <!-- Train Model -->
+    <div id="view-datastudio" class="view r-admin r-superadmin">
+      <div class="studio-layout">
+        <div class="studio-col">
+          <div class="glass sb2"><h3 class="bttl">🤖 Choose Model</h3><div id="model-cards" class="model-cards"></div></div>
+          <div class="glass sb2"><h3 class="bttl">📊 Active Model</h3><div id="minfo"><div class="loading">Loading…</div></div></div>
+          <div class="glass sb2">
+            <h3 class="bttl">📡 Data Source</h3>
+            <div class="srctabs"><button class="stab active" onclick="setSrc('kaggle')">🏆 Kaggle</button><button class="stab" onclick="setSrc('url')">🌐 URL</button><button class="stab" onclick="setSrc('upload')">📁 Upload</button></div>
+            <div id="sp-kaggle" class="sp active">
+              <div class="ibox">Get API key at <a href="https://www.kaggle.com/account" target="_blank" class="la">kaggle.com/account</a> → API → Create Token</div>
+              <div class="form-group"><label>Kaggle Username</label><input id="ku" class="gi" type="text"/></div>
+              <div class="form-group"><label>API Key</label><input id="kk" class="gi" type="password"/></div>
+              <div class="form-group"><label>Dataset Slug</label><input id="ks" class="gi" type="text" placeholder="mlg-ulb/creditcardfraud"/></div>
+              <div class="bduo"><button class="btn-s glass-btn" onclick="prevKaggle()">Preview</button><button class="btn-p glass-btn" onclick="trainKaggle()">⚡ Train</button></div>
+            </div>
+            <div id="sp-url" class="sp">
+              <div class="ibox">Any public CSV/ZIP URL. Columns auto-detected.</div>
+              <div class="form-group"><label>URL</label><input id="ui" class="gi" type="text" placeholder="https://…/data.csv"/></div>
+              <div class="bduo"><button class="btn-s glass-btn" onclick="prevURL()">Preview</button><button class="btn-p glass-btn" onclick="trainURL()">⚡ Train</button></div>
+            </div>
+            <div id="sp-upload" class="sp">
+              <div class="ibox">Upload CSV/XLSX/ZIP. Any column structure accepted.</div>
+              <div class="dropzone" id="tdz" onclick="document.getElementById('tf').click()" ondragover="event.preventDefault()" ondrop="handleTDrop(event)">
+                <div class="dzi">📂</div><div class="dzt">Click or drag file</div>
+                <input type="file" id="tf" accept=".csv,.tsv,.xlsx,.xls,.zip" style="display:none" onchange="onTFile(event)"/>
+              </div>
+              <div id="tfbadge" class="file-badge hidden"></div>
+              <div class="bduo"><button class="btn-s glass-btn" onclick="prevUpload()">Preview</button><button class="btn-p glass-btn" onclick="trainUpload()">⚡ Train</button></div>
+            </div>
+          </div>
+          <div class="glass sb2"><h3 class="bttl">🌟 Popular Datasets</h3><div id="sugglist"><div class="loading">Loading…</div></div></div>
+        </div>
+        <div class="studio-col">
+          <div class="glass sb2" id="prevpanel"><h3 class="bttl">🔍 Preview</h3><div id="prevcontent"><div class="prev-ph"><div style="font-size:2rem">🗃️</div><p>Preview columns here.</p></div></div></div>
+          <div class="glass sb2 console-blk">
+            <div class="chd"><h3 class="bttl no-mb">⚙️ Training Console</h3><div id="tbadge" class="tbadge idle">IDLE</div></div>
+            <div class="clog" id="clog"><div class="cl dim">[system] Ready.</div></div>
+            <div id="tresult" class="tresult hidden"></div>
+          </div>
+          <div class="glass sb2"><h3 class="bttl">📜 Training History</h3><div id="thist"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Predictor -->
+    <div id="view-predict" class="view r-admin r-superadmin">
+      <div class="pred-layout">
+        <div class="glass pred-form">
+          <h3 class="bttl">Real-Time Fraud Prediction</h3>
+          <p class="bsub">Enter transaction details for an AI fraud probability score.</p>
+          <div class="g2">
+            <div class="form-group"><label>Customer</label><select id="pc" class="gs"></select></div>
+            <div class="form-group"><label>Amount (₹)</label><input id="pa" class="gi" type="number" placeholder="5000"/></div>
+            <div class="form-group"><label>Category</label><select id="pcat" class="gs"><option>groceries</option><option>dining</option><option>entertainment</option><option>travel</option><option>utilities</option><option>healthcare</option><option>shopping</option><option>fuel</option><option>UPI transfer</option><option>ATM withdrawal</option></select></div>
+            <div class="form-group"><label>Hour (0-23)</label><input id="ph" class="gi" type="number" min="0" max="23" placeholder="14"/></div>
+            <div class="form-group"><label>Day</label><select id="pd" class="gs"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div>
+            <div class="form-group"><label>Location</label><input id="pl" class="gi" type="text" placeholder="Mumbai"/></div>
+          </div>
+          <button class="btn-p glass-btn w100" onclick="runPredict()">⚡ Analyse Transaction</button>
+        </div>
+        <div class="glass pred-result" id="pbox"><div class="prev-ph"><svg viewBox="0 0 64 64" fill="none" width="54"><circle cx="32" cy="32" r="28" stroke="var(--border)" stroke-width="2"/><path d="M22 32l6 6 14-14" stroke="var(--dim)" stroke-width="2.5" stroke-linecap="round"/></svg><p>Run analysis to see result</p></div></div>
+      </div>
+    </div>
+
+    <!-- Analytics -->
+    <div id="view-analytics" class="view r-admin r-superadmin">
+      <div class="ana-grid">
+        <div class="glass ana-card"><h3 class="bttl">⚠ Risk Leaderboard</h3><div id="risklist"></div></div>
+        <div class="glass ana-card"><h3 class="bttl">🏦 Bank Summary</h3><div id="banksum"></div></div>
+        <div class="glass ana-card wide"><h3 class="bttl">📊 Fraud Rate by Category</h3><div class="cwrap sm"><canvas id="fcatC"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="view-notifications" class="view">
+      <div class="glass notif-panel">
+        <div class="notif-hd"><h3 class="bttl no-mb">🔔 Notifications</h3><button class="btn-s glass-btn sm" onclick="markAllRead()">Mark all read</button></div>
+        <div id="notif-list"><div class="loading">Loading…</div></div>
+      </div>
+    </div>
+
+    <!-- Super Admin -->
+    <div id="view-control" class="view r-superadmin">
+      <div class="sa-grid">
+        <!-- TOTP Setup -->
+        <div class="glass sa-card full-w">
+          <div class="sa-hd">
+            <div><h3 class="bttl no-mb">🔑 Google Authenticator Setup</h3><p class="bsub no-mb" style="margin-top:4px">Your account requires TOTP (time-based OTP) from Google Authenticator on every login.</p></div>
+            <button class="btn-s glass-btn sm" onclick="loadTOTPSetup()">Show Setup</button>
+          </div>
+          <div id="totp-setup-panel" class="hidden" style="margin-top:14px;padding:14px;background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.13);border-radius:var(--rs)">
+            <div id="totp-setup-content"><div class="loading">Loading…</div></div>
+          </div>
+        </div>
+        <!-- Email Config -->
+        <div class="glass sa-card full-w">
+          <div class="sa-hd">
+            <div><h3 class="bttl no-mb">📧 Email / OTP Config</h3><p class="bsub no-mb" style="margin-top:4px">Configure SMTP to send OTPs to bank officials' emails.</p></div>
+            <button class="btn-s glass-btn sm" onclick="toggleEmailCfg()">Configure</button>
+          </div>
+          <div id="email-cfg-panel" class="hidden" style="margin-top:14px">
+            <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+              <button class="btn-s glass-btn sm" onclick="setPreset('gmail')">Gmail</button>
+              <button class="btn-s glass-btn sm" onclick="setPreset('outlook')">Outlook</button>
+              <button class="btn-s glass-btn sm" onclick="setPreset('yahoo')">Yahoo</button>
+              <button class="btn-s glass-btn sm" onclick="setPreset('zoho')">Zoho</button>
+            </div>
+            <div class="g2">
+              <div class="form-group"><label>SMTP Host</label><input id="smtp-host" class="gi" type="text" placeholder="smtp.gmail.com"/></div>
+              <div class="form-group"><label>SMTP Port</label><input id="smtp-port" class="gi" type="number" value="587"/></div>
+              <div class="form-group"><label>SMTP Username</label><input id="smtp-user" class="gi" type="text" placeholder="yourapp@gmail.com"/></div>
+              <div class="form-group"><label>App Password</label><div class="pw-wrap"><input id="smtp-pass" class="gi" type="password" placeholder="App password (not Gmail password)"/><button class="pw-eye" onclick="togglePw('smtp-pass',this)">👁</button></div></div>
+              <div class="form-group"><label>Sender Name</label><input id="smtp-name" class="gi" type="text" value="FraudShield India"/></div>
+              <div class="form-group"><label>Sender Email</label><input id="smtp-from" class="gi" type="email" placeholder="noreply@yourdomain.com"/></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin:10px 0">
+              <label class="togw"><input type="checkbox" id="smtp-ssl"/><span>Use SSL (port 465)</span></label>
+              <label class="togw"><input type="checkbox" id="smtp-enabled"/><span>Enable email sending</span></label>
+            </div>
+            <div id="email-result" class="hidden" style="margin-bottom:10px"></div>
+            <div id="email-note" class="ibox hidden" style="margin-bottom:10px"></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-s glass-btn" onclick="saveEmailCfg(false)">💾 Save</button>
+              <button class="btn-p glass-btn" onclick="saveEmailCfg(true)">🔌 Save & Test</button>
+            </div>
+          </div>
+        </div>
+        <!-- Approval Mode -->
+        <div class="glass sa-card full-w">
+          <div class="sa-hd">
+            <div><h3 class="bttl no-mb">⚙️ Approval Mode</h3><p class="bsub no-mb" style="margin-top:4px">Manual review or automatic approval for bank official requests.</p></div>
+            <div class="mode-toggle">
+              <button class="mode-btn" id="mode-manual" onclick="setAutoApprove(false)">🔍 Manual</button>
+              <button class="mode-btn" id="mode-auto" onclick="setAutoApprove(true)">⚡ Auto</button>
+            </div>
+          </div>
+          <div id="mode-status" class="mode-status"></div>
+        </div>
+        <!-- Pending -->
+        <div class="glass sa-card full-w">
+          <div class="sa-hd"><h3 class="bttl no-mb">🕐 Pending Requests</h3><button class="btn-s glass-btn sm" onclick="loadSA()">↻ Refresh</button></div>
+          <div id="pendlist"><div class="loading">Loading…</div></div>
+        </div>
+        <div class="glass sa-card"><h3 class="bttl">✅ Active Bank Officials</h3><div id="adminlist"><div class="loading">Loading…</div></div></div>
+        <div class="glass sa-card"><h3 class="bttl">👥 Registered Customers</h3><div id="userlist"><div class="loading">Loading…</div></div></div>
+        <div class="glass sa-card full-w"><h3 class="bttl">❌ Rejected Applications</h3><div id="rejlist"><div class="loading">Loading…</div></div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Approve Modal -->
+<div id="amodal" class="modal-ov hidden" onclick="closeModal()">
+  <div class="modal-box glass" onclick="event.stopPropagation()">
+    <h3 class="modal-ttl">✅ Approve Bank Official</h3>
+    <p class="bsub" id="modal-desc"></p>
+    <div class="form-group"><label>Set Login Password</label><div class="pw-wrap"><input id="mpw" class="gi" type="password" placeholder="Min 8 characters"/><button class="pw-eye" onclick="togglePw('mpw',this)">👁</button></div></div>
+    <div class="form-group"><label>Confirm Password</label><div class="pw-wrap"><input id="mpw2" class="gi" type="password" placeholder="Repeat"/><button class="pw-eye" onclick="togglePw('mpw2',this)">👁</button></div></div>
+    <div id="merr" class="err-box hidden"></div>
+    <div class="modal-btns"><button class="btn-s glass-btn" onclick="closeModal()">Cancel</button><button class="btn-p glass-btn" onclick="confirmApprove()">✅ Approve</button></div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div id="rmodal" class="modal-ov hidden" onclick="closeRModal()">
+  <div class="modal-box glass" onclick="event.stopPropagation()">
+    <h3 class="modal-ttl">❌ Reject Application</h3>
+    <p class="bsub" id="rmodal-desc"></p>
+    <div class="form-group"><label>Reason (sent to applicant)</label><textarea id="rreason" class="gi" rows="3" placeholder="e.g. Employee ID not verifiable…" style="resize:vertical;min-height:70px"></textarea></div>
+    <div id="rerr2" class="err-box hidden"></div>
+    <div class="modal-btns"><button class="btn-s glass-btn" onclick="closeRModal()">Cancel</button><button class="btn-r glass-btn" onclick="confirmReject()">❌ Confirm</button></div>
+  </div>
+</div>
+
+<!-- DataLab Detail Modal -->
+<div id="dlmodal" class="modal-ov hidden" onclick="closeDlModal()">
+  <div class="modal-box glass dlmodal-wide" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 class="modal-ttl no-mb" id="dlmodal-title">Dataset Detail</h3>
+      <button class="btn-s glass-btn sm" onclick="closeDlModal()">✕ Close</button>
+    </div>
+    <div id="dlmodal-content"></div>
+  </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

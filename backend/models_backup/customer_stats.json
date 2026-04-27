@@ -1,0 +1,135 @@
+{
+  "C001": {
+    "mean_amount": 82.62533333333334,
+    "std_amount": 27.759965670108492,
+    "common_hours": [
+      15,
+      19
+    ],
+    "common_cats": [
+      "groceries",
+      "dining",
+      "shopping"
+    ],
+    "common_location": "New York",
+    "tx_count": 126,
+    "fraud_count": 6,
+    "total_spent": 13303.44
+  },
+  "C002": {
+    "mean_amount": 124.42888888888889,
+    "std_amount": 44.276832609116155,
+    "common_hours": [
+      3
+    ],
+    "common_cats": [
+      "groceries",
+      "shopping",
+      "dining"
+    ],
+    "common_location": "Los Angeles",
+    "tx_count": 105,
+    "fraud_count": 6,
+    "total_spent": 16233.100000000002
+  },
+  "C003": {
+    "mean_amount": 60.252659574468076,
+    "std_amount": 20.27186323669251,
+    "common_hours": [
+      15
+    ],
+    "common_cats": [
+      "groceries",
+      "entertainment",
+      "shopping"
+    ],
+    "common_location": "Chicago",
+    "tx_count": 104,
+    "fraud_count": 10,
+    "total_spent": 10522.83
+  },
+  "C004": {
+    "mean_amount": 205.04604395604395,
+    "std_amount": 72.96142434159027,
+    "common_hours": [
+      23
+    ],
+    "common_cats": [
+      "groceries",
+      "dining",
+      "gas"
+    ],
+    "common_location": "San Francisco",
+    "tx_count": 100,
+    "fraud_count": 9,
+    "total_spent": 33838.56
+  },
+  "C005": {
+    "mean_amount": 93.13982456140351,
+    "std_amount": 36.27789199714558,
+    "common_hours": [
+      18
+    ],
+    "common_cats": [
+      "groceries",
+      "dining",
+      "shopping"
+    ],
+    "common_location": "Houston",
+    "tx_count": 121,
+    "fraud_count": 7,
+    "total_spent": 15556.76
+  },
+  "C006": {
+    "mean_amount": 150.54379629629628,
+    "std_amount": 59.80948642783898,
+    "common_hours": [
+      17
+    ],
+    "common_cats": [
+      "groceries",
+      "shopping",
+      "gas"
+    ],
+    "common_location": "Phoenix",
+    "tx_count": 120,
+    "fraud_count": 12,
+    "total_spent": 31458.179999999997
+  },
+  "C007": {
+    "mean_amount": 72.03964285714285,
+    "std_amount": 27.075787229326863,
+    "common_hours": [
+      1,
+      3,
+      16
+    ],
+    "common_cats": [
+      "groceries",
+      "dining",
+      "gas"
+    ],
+    "common_location": "Philadelphia",
+    "tx_count": 92,
+    "fraud_count": 8,
+    "total_spent": 12258.72
+  },
+  "C008": {
+    "mean_amount": 180.83479166666666,
+    "std_amount": 63.074824304224364,
+    "common_hours": [
+      0,
+      2,
+      16
+    ],
+    "common_cats": [
+      "shopping",
+      "groceries",
+      "gas"
+    ],
+    "common_location": "San Antonio",
+    "tx_count": 108,
+    "fraud_count": 12,
+    "total_spent": 32500.86
+  }
+}

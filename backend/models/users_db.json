@@ -1,0 +1,84 @@
+{
+  "users": {
+    "admin@super": {
+      "password_hash": "4e4c56e4a15f89f05c2f4c72613da2a18c9665d4f0d6acce16415eb06f9be776",
+      "role": "superadmin",
+      "name": "Super Administrator",
+      "bank": null,
+      "approved": true,
+      "created_at": "2026-04-08 08:22:21",
+      "employee_id": "SA001",
+      "email": "superadmin@fraudshield.in",
+      "auto_approve": false
+    },
+    "h1": {
+      "password_hash": "661b10b7fcdc34b619ad2f574156e739f8e444ba083bedc26c9c249a87a53f5c",
+      "role": "admin",
+      "name": "H Manager",
+      "email": "h@hdfc.com",
+      "employee_id": "E1",
+      "bank": "HDFC Bank",
+      "designation": "Analyst",
+      "approved": true,
+      "status": "approved",
+      "created_at": "2026-04-08 08:23:12",
+      "reviewed_at": "2026-04-08 08:23:12",
+      "reviewed_by": "admin@super"
+    }
+  },
+  "pending_admins": {},
+  "otp_store": {},
+  "forgot_otp_store": {},
+  "normal_users": {
+    "u1": {
+      "password_hash": "8f18dacac1cb426a9d4991f68dd11358867b952313b054c7efcf272e447b51b5",
+      "role": "user",
+      "name": "Raj Kumar",
+      "email": "raj@gmail.com",
+      "phone": "9999",
+      "bank_name": "SBI",
+      "account_number": "12345678",
+      "bank": "SBI",
+      "approved": true,
+      "created_at": "2026-04-08 08:23:12"
+    }
+  },
+  "notifications": {
+    "admin@super": [
+      {
+        "id": "f24733ad64c3adae",
+        "title": "Admin Approved",
+        "body": "@h1 (H Manager, HDFC Bank) approved by admin@super.",
+        "type": "info",
+        "read": false,
+        "ts": "2026-04-08 08:23:12"
+      },
+      {
+        "id": "1abbead5e4cffff5",
+        "title": "\ud83d\udd14 New Admin Request",
+        "body": "H Manager (Analyst at HDFC Bank, EID:E1) applied. Username: @h1",
+        "type": "warning",
+        "read": false,
+        "ts": "2026-04-08 08:23:12"
+      },
+      {
+        "id": "31beddc410b997cb",
+        "title": "New Customer Registered",
+        "body": "Raj Kumar (@u1) registered. Bank: SBI, A/C: 12345678.",
+        "type": "info",
+        "read": false,
+        "ts": "2026-04-08 08:23:12"
+      }
+    ],
+    "h1": [
+      {
+        "id": "d4e7b55cfe25f64f",
+        "title": "\u2705 Application Approved",
+        "body": "Congratulations H Manager! Your bank official access has been APPROVED. Log in with username: h1 and your registered password.",
+        "type": "success",
+        "read": false,
+        "ts": "2026-04-08 08:23:12"
+      }
+    ]
+  }
+}

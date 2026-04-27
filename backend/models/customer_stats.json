@@ -1,0 +1,139 @@
+{
+  "C001": {
+    "mean_amount": 1466.5238541666665,
+    "std_amount": 277.56770039746414,
+    "common_hours": [
+      4
+    ],
+    "common_location": "Mumbai",
+    "tx_count": 102,
+    "fraud_count": 6,
+    "total_spent": 288814.57
+  },
+  "C002": {
+    "mean_amount": 1574.0213636363637,
+    "std_amount": 954.0177204228848,
+    "common_hours": [
+      12
+    ],
+    "common_location": "Hyderabad",
+    "tx_count": 92,
+    "fraud_count": 4,
+    "total_spent": 193158.18000000002
+  },
+  "C003": {
+    "mean_amount": 1207.6817346938774,
+    "std_amount": 516.2420652884153,
+    "common_hours": [
+      0
+    ],
+    "common_location": "Delhi",
+    "tx_count": 105,
+    "fraud_count": 7,
+    "total_spent": 203440.37999999998
+  },
+  "C004": {
+    "mean_amount": 1564.453425925926,
+    "std_amount": 520.0179370830908,
+    "common_hours": [
+      8
+    ],
+    "common_location": "Jaipur",
+    "tx_count": 112,
+    "fraud_count": 4,
+    "total_spent": 246613.91999999998
+  },
+  "C005": {
+    "mean_amount": 1298.4805504587157,
+    "std_amount": 1537.9188935826828,
+    "common_hours": [
+      4
+    ],
+    "common_location": "Pune",
+    "tx_count": 115,
+    "fraud_count": 6,
+    "total_spent": 184564.18
+  },
+  "C006": {
+    "mean_amount": 758.2650537634406,
+    "std_amount": 284.66195450509383,
+    "common_hours": [
+      1,
+      2,
+      12
+    ],
+    "common_location": "Delhi",
+    "tx_count": 103,
+    "fraud_count": 10,
+    "total_spent": 155741.57000000004
+  },
+  "C007": {
+    "mean_amount": 1211.4636697247706,
+    "std_amount": 511.68644904874327,
+    "common_hours": [
+      4
+    ],
+    "common_location": "Jaipur",
+    "tx_count": 119,
+    "fraud_count": 10,
+    "total_spent": 243464.78000000006
+  },
+  "C008": {
+    "mean_amount": 5994.21626506024,
+    "std_amount": 303.5185015323868,
+    "common_hours": [
+      1
+    ],
+    "common_location": "Jaipur",
+    "tx_count": 92,
+    "fraud_count": 9,
+    "total_spent": 852717.62
+  },
+  "C009": {
+    "mean_amount": 1257.5726373626376,
+    "std_amount": 545.3054427501775,
+    "common_hours": [
+      0,
+      7,
+      23
+    ],
+    "common_location": "Jaipur",
+    "tx_count": 95,
+    "fraud_count": 4,
+    "total_spent": 174333.98
+  },
+  "C010": {
+    "mean_amount": 4135.986292134831,
+    "std_amount": 460.20819251968106,
+    "common_hours": [
+      5
+    ],
+    "common_location": "Ahmedabad",
+    "tx_count": 97,
+    "fraud_count": 8,
+    "total_spent": 648010.62
+  },
+  "C011": {
+    "mean_amount": 6100.914430379747,
+    "std_amount": 1011.5946111636064,
+    "common_hours": [
+      2,
+      9
+    ],
+    "common_location": "Mumbai",
+    "tx_count": 83,
+    "fraud_count": 4,
+    "total_spent": 753216.24
+  },
+  "C012": {
+    "mean_amount": 1307.597254901961,
+    "std_amount": 556.2026387235886,
+    "common_hours": [
+      0
+    ],
+    "common_location": "Pune",
+    "tx_count": 108,
+    "fraud_count": 6,
+    "total_spent": 202562.50000000003
+  }
+}
